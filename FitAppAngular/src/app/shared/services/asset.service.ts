@@ -19,7 +19,7 @@ export class AssetService {
   private apiAssetServerUrl = `${this.apiUrl}/asset-server`; // Update to your API port
   private metadataUrl = `${this.apiUrl}/asset`; // Wherever you save DB records
   getAssets(): Observable<Asset[]> {
-    return this.http.get<Asset[]>(this.metadataUrl)
+    return this.http.get<Asset[]>(this.metadataUrl);
   }
 
   getAsset(id: string): Observable<Asset> {

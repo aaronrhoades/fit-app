@@ -3,18 +3,37 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "Debug FitAppApi",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/FitAppApi/bin/Debug/net10.0/FitAppApi.exe",
+      "cwd": "${workspaceFolder}/FitAppApi",
+      "env": {
+        "DOTNET_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5192"
+      },
+      "preLaunchTask": "build FitAppApi"
+    },
+    {
       "name": "ng serve",
       "type": "chrome",
       "request": "launch",
-      "preLaunchTask": "npm: start",
+      "preLaunchTask": "npm: start:angular (FitAppAngular)",
       "url": "http://localhost:4200/"
     },
     {
       "name": "ng test",
       "type": "chrome",
       "request": "launch",
-      "preLaunchTask": "npm: test",
+      "preLaunchTask": "npm: test (FitAppAngular)",
       "url": "http://localhost:9876/debug.html"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full stack: FitApp",
+      "configurations": ["Debug FitAppApi", "ng serve"],
+      "stopAll": true
     }
   ]
 }

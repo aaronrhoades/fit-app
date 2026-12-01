@@ -5,6 +5,13 @@
   "compilerOptions": {
     "outDir": "./out-tsc/spec",
     "rootDir": "./",
+    "paths": {
+      "@models/*": ["./src/app/core/models/*"],
+      "@features/*": ["./src/app/features/*"],
+      "@shared/*": ["./src/app/shared/*"],
+      "@core/*": ["./src/app/core/*"],
+      "@environments/*": ["./src/environments/*"]
+    },
     "types": [
       "vitest/globals"
     ]

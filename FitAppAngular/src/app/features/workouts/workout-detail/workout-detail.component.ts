@@ -131,7 +131,7 @@ export class WorkoutDetailComponent implements ViewWillEnter, ViewWillLeave {
       event.target.blur();
     }
   }
-  async goBackToAllWorkouts() {
+  async goBackToAllWorkoutsOrStart() {
     if (this.currentExerciseIndex() !== null) {
       const alert = await this.alertController.create({
         header: 'Leave workout?',
@@ -148,7 +148,13 @@ export class WorkoutDetailComponent implements ViewWillEnter, ViewWillLeave {
         return;
       }
     }
-
-    await this.router.navigate(['/workouts']);
+    // Back to starting state if in the middle of workout, else navigate back to workouts list
+    if(this.currentExerciseIndex() !== null && this.isWorkoutComplete() === false) {
+      this.currentExerciseIndex.set(null);
+      this.currentExercise.set(null);
+      this.isWorkoutComplete.set(false);
+    } else { 
+      await this.router.navigate(['/workouts']);
+    }
   }
 }

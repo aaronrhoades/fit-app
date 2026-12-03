@@ -4,6 +4,7 @@ import { AlertController } from '@ionic/angular/standalone';
 import { of } from 'rxjs';
 import { WorkoutDetailComponent } from './workout-detail.component';
 import { WorkoutService } from '../services/workout.service';
+import { WorkoutExercise } from '../models/workoutExercise';
 
 describe('WorkoutDetailComponent', () => {
   let component: WorkoutDetailComponent;
@@ -49,10 +50,11 @@ describe('WorkoutDetailComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('confirms before leaving an in-progress workout', async () => {
+  it('resets a confirmed in-progress workout to the start position', async () => {
     component.currentExerciseIndex.set(0);
+    component.currentExercise.set(new WorkoutExercise());
 
-    await component.goBackToAllWorkouts();
+    await component.goBackToAllWorkoutsOrStart();
 
     expect(alertController.create).toHaveBeenCalledWith(expect.objectContaining({
       header: 'Leave workout?',
@@ -62,20 +64,22 @@ describe('WorkoutDetailComponent', () => {
       ],
     }));
     expect(alert.present).toHaveBeenCalled();
-    expect(router.navigate).toHaveBeenCalledWith(['/workouts']);
+    expect(component.currentExerciseIndex()).toBeNull();
+    expect(component.currentExercise()).toBeNull();
+    expect(router.navigate).not.toHaveBeenCalled();
   });
 
   it('does not leave when the in-progress workout confirmation is cancelled', async () => {
     alert.onDidDismiss.mockResolvedValue({ role: 'cancel' });
     component.currentExerciseIndex.set(0);
 
-    await component.goBackToAllWorkouts();
+    await component.goBackToAllWorkoutsOrStart();
 
     expect(router.navigate).not.toHaveBeenCalled();
   });
 
   it('navigates directly when no workout is in progress', async () => {
-    await component.goBackToAllWorkouts();
+    await component.goBackToAllWorkoutsOrStart();
 
     expect(alertController.create).not.toHaveBeenCalled();
     expect(router.navigate).toHaveBeenCalledWith(['/workouts']);

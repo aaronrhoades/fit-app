@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { IonContent, IonToolbar,IonTitle, IonGrid, IonRow, IonCol, IonIcon, IonButton, IonHeader } from '@ionic/angular/standalone';
+import { IonContent, IonToolbar,IonTitle, IonGrid, IonRow, IonCol, IonIcon, IonButton, IonHeader } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { barbell, idCard } from 'ionicons/icons';
 @Component({

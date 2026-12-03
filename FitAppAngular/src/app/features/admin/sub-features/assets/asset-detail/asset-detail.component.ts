@@ -7,7 +7,7 @@ import {
   IonItem,
   IonLabel,
   IonList,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { DecimalPipe } from '@angular/common';
 import { AssetComponent } from '@shared/components/asset/asset.component';
 

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IonButton, IonCol, IonGrid, IonIcon, IonRow } from '@ionic/angular/standalone';
+import { IonButton, IonCol, IonGrid, IonIcon, IonRow } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { barbell, imagesOutline } from 'ionicons/icons';
 @Component({

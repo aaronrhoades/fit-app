@@ -1,17 +1,16 @@
-import { Component, signal, inject, input, computed } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
+import { AlertController, IonButton, IonCol, IonContent, IonFooter, IonGrid, IonHeader, IonIcon, IonRouterOutlet, IonRow, IonTitle, IonToolbar, ViewWillEnter, ViewWillLeave, } from '@ionic/angular';
+import { LoadingAnimationComponent } from '@shared/components/loading-animation/loading-animation.component';
+import { addIcons } from 'ionicons';
+import { arrowBack } from 'ionicons/icons';
+import { of } from 'rxjs';
+import { catchError, switchMap } from 'rxjs/operators';
 import { ExerciseComponent } from "../../exercise/exercise.component";
 import { Workout } from '../models/workout';
 import { WorkoutExercise } from '../models/workoutExercise';
 import { WorkoutService } from '../services/workout.service';
-import { Router } from '@angular/router';
-import { catchError, switchMap } from 'rxjs/operators';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { of } from 'rxjs';
-import { AlertController, IonButton, IonGrid, IonRow, IonCol, IonContent, IonFooter, IonHeader, IonToolbar, IonIcon, IonTitle, ViewWillEnter, ViewWillLeave, } from '@ionic/angular/standalone';
-import { addIcons } from 'ionicons';
-import { arrowBack } from 'ionicons/icons';
-import { LoadingAnimationComponent } from '@shared/components/loading-animation/loading-animation.component';
-import { IonRouterOutlet } from '@ionic/angular/standalone';
 
 @Component({
   selector: 'app-workout-detail',

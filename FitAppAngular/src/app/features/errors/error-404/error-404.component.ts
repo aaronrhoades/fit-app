@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { IonCol, IonContent, IonGrid, IonRow } from '@ionic/angular/standalone';
+import { IonCol, IonContent, IonGrid, IonRow } from '@ionic/angular';
 
 @Component({
   selector: 'app-error-404',

@@ -10,7 +10,7 @@ import {
   IonLabel,
   IonList,
   IonRow
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { AssetComponent } from "@shared/components/asset/asset.component";
 import { LoadingAnimationComponent } from '@shared/components/loading-animation/loading-animation.component';
 import { Asset } from '@shared/models/asset';

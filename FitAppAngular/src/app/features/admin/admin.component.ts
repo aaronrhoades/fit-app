@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { IonContent } from "@ionic/angular/standalone";
+import { IonContent } from "@ionic/angular";
 
 @Component({
   selector: 'app-admin',

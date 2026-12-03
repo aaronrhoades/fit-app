@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { toObservable, toSignal, outputFromObservable } from '@angular/core/rxjs-interop';
-import { IonProgressBar } from "@ionic/angular/standalone";
+import { IonProgressBar } from "@ionic/angular";
 import { interval, of, concat } from 'rxjs';
 import { switchMap, map, takeWhile, startWith, filter, share } from 'rxjs/operators';
 

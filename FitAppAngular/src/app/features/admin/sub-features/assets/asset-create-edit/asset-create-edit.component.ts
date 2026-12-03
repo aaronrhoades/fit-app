@@ -14,7 +14,7 @@ import {
   IonRow,
   IonText,
   IonTextarea,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { AssetComponent } from '@shared/components/asset/asset.component';
 import { Asset } from '@shared/models/asset';
 import { AssetService } from '@shared/services/asset.service';

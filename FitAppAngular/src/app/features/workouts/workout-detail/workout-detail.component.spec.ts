@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { AlertController } from '@ionic/angular/standalone';
+import { AlertController } from '@ionic/angular';
 import { of } from 'rxjs';
 import { WorkoutDetailComponent } from './workout-detail.component';
 import { WorkoutService } from '../services/workout.service';

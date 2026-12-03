@@ -7,7 +7,7 @@ import { authInterceptor } from '@core/interceptors/auth.interceptor';
 import { httpErrorInterceptor } from './core/interceptors/http-error.interceptor';
 import { provideServiceWorker } from '@angular/service-worker';
 import { IonicRouteStrategy } from '@ionic/angular/common';
-import { provideIonicAngular } from '@ionic/angular/standalone';
+import { provideIonicAngular } from '@ionic/angular';
 
 export const appConfig: ApplicationConfig = {
   providers: [

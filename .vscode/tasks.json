@@ -3,8 +3,30 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "build FitAppApi",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/FitAppApi/FitAppApi.csproj",
+        "--configuration",
+        "Debug",
+        "--no-restore"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/FitAppApi"
+      },
+      "problemMatcher": "$msCompile",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "npm: start:angular (FitAppAngular)",
       "type": "npm",
-      "script": "start",
+      "script": "start:angular",
+      "path": "FitAppAngular",
       "isBackground": true,
       "problemMatcher": {
         "owner": "typescript",
@@ -12,7 +34,7 @@
         "background": {
           "activeOnStart": true,
           "beginsPattern": {
-            "regexp": "Changes detected"
+            "regexp": ".*"
           },
           "endsPattern": {
             "regexp": "bundle generation (complete|failed)"
@@ -21,8 +43,10 @@
       }
     },
     {
+      "label": "npm: test (FitAppAngular)",
       "type": "npm",
       "script": "test",
+      "path": "FitAppAngular",
       "isBackground": true,
       "problemMatcher": {
         "owner": "typescript",

@@ -1,8 +1,24 @@
 import { Component, computed, input } from '@angular/core';
-import { toObservable, toSignal, outputFromObservable } from '@angular/core/rxjs-interop';
-import { IonProgressBar } from "@ionic/angular";
-import { interval, of, concat } from 'rxjs';
-import { switchMap, map, takeWhile, startWith, filter, share } from 'rxjs/operators';
+import { outputFromObservable, toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { IonProgressBar } from '@ionic/angular';
+import {
+  animationFrames,
+  distinctUntilChanged,
+  endWith,
+  filter,
+  map,
+  of,
+  shareReplay,
+  switchMap,
+  takeWhile,
+} from 'rxjs';
+
+interface CountdownState {
+  remainingMs: number;
+  completed: boolean;
+  dur: number | null;
+  key: number | null;
+}
 
 @Component({
   selector: 'app-timer',
@@ -14,55 +30,82 @@ export class TimerComponent {
   duration = input<number | null>(null);
   resetKey = input<number | null>(null);
 
-  // Combine inputs into a single reactive trigger stream
   private trigger$ = toObservable(
     computed(() => ({ dur: this.duration(), key: this.resetKey() }))
+  ).pipe(
+    distinctUntilChanged((prev, curr) => prev.dur === curr.dur && prev.key === curr.key)
   );
 
-  // Core countdown stream shared across UI state and the finished output
-  private remainingTimeMs$ = this.trigger$.pipe(
-    switchMap(({ dur }) => {
+  private countdown$ = this.trigger$.pipe(
+    switchMap(({ dur, key }) => {
       if (dur === null || dur <= 0) {
-        return of(0);
+        return of<CountdownState>({
+          remainingMs: 0,
+          completed: false,
+          dur,
+          key,
+        });
       }
 
       const totalMs = dur * 1000;
-      return interval(100).pipe(
-        map(tick => totalMs - (tick + 1) * 100),
-        takeWhile(ms => ms >= 0),
-        startWith(totalMs)
+      const endTime = performance.now() + totalMs;
+
+      return animationFrames().pipe(
+        map(() => Math.min(totalMs, Math.max(0, endTime - performance.now()))),
+        takeWhile((remainingMs) => remainingMs > 0),
+        map<number, CountdownState>((remainingMs) => ({
+          remainingMs,
+          completed: false,
+          dur,
+          key,
+        })),
+        endWith<CountdownState>({
+          remainingMs: 0,
+          completed: true,
+          dur,
+          key,
+        })
       );
     }),
-    share() // Share the countdown stream between the UI signal and finished output
+    shareReplay({ bufferSize: 1, refCount: true })
   );
 
-  // Automatically emits to the parent when the timer hits 0 on a valid duration
   finished = outputFromObservable(
-    this.remainingTimeMs$.pipe(
-      filter(ms => ms === 0 && this.duration() !== null && this.duration()! > 0),
+    this.countdown$.pipe(
+      filter((state) => state.completed),
       map(() => void 0)
     )
   );
 
-  // Controls timer visibility with a brief false-to-true transition
-  timerIsVisible = toSignal(
-    this.trigger$.pipe(
-      switchMap(({ dur }) => {
-        if (dur === null) return of(false);
-        // Emits false immediately, then true on the next microtask
-        return concat(of(false), Promise.resolve(true));
-      })
-    ),
-    { initialValue: false }
-  );
+  private latestState = toSignal<CountdownState | null>(this.countdown$, {
+    initialValue: null,
+  });
 
-  private remainingTimeMs = toSignal(this.remainingTimeMs$, { initialValue: 0 });
+  public timerIsVisible = computed(() => {
+    const dur = this.duration();
+    return dur !== null && dur > 0;
+  });
+
+  private remainingTimeMs = computed(() => {
+    const dur = this.duration();
+    const key = this.resetKey();
+    if (dur === null || dur <= 0) return 0;
+
+    const state = this.latestState();
+    // Ignore stale emissions from a previous timer so a new run starts at full duration (progress = 0)
+    if (!state || state.dur !== dur || state.key !== key) {
+      return dur * 1000;
+    }
+
+    return state.remainingMs;
+  });
 
   public progress = computed(() => {
     const dur = this.duration();
     if (dur === null || dur <= 0) return 0;
     const durationMs = dur * 1000;
-    return (durationMs - this.remainingTimeMs()) / durationMs;
+    const elapsedRatio = (durationMs - this.remainingTimeMs()) / durationMs;
+    return Math.min(1, Math.max(0, elapsedRatio));
   });
 
   public timeLeft = computed(() => Math.round(this.remainingTimeMs() / 100) / 10);
@@ -71,5 +114,4 @@ export class TimerComponent {
     const [intPart, floatPart] = this.formattedTime().split('.');
     return { intPart, floatPart };
   });
-
 }
